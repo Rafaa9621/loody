@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loody AI عربي</title>
+<meta name="claude:search" content="تطبيق عربي لتحويل الصور إلى لحظات متحركة. ترفع صورة وتختار نمط حركة وتكتب وصفًا ثم تشاهد النتيجة وتحفظها في أعمالك. تصميم داكن بنفسجي للجوال.">
+<style>
+:root{--bg:#0d0b16;--panel:#191626;--line:#342d48;--purple:#a78bfa;--muted:#aaa4bb;--white:#faf8ff}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#38265c,transparent 42%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;padding-top:env(safe-area-inset-top,0)}
+main{max-width:520px;margin:auto;padding:18px 17px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 18px}.brand{font-size:23px;font-weight:800}.brand span{color:var(--purple)}
+.pill{border:1px solid #51456d;background:#241d35;color:#e8ddff;border-radius:30px;padding:8px 12px;font-size:12px}
+h1{font-size:25px;line-height:1.5;margin:6px 0}.sub{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 16px}
+.card{background:linear-gradient(145deg,#1d192b,#171421);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0}
+.label{font-size:15px;font-weight:bold;margin-bottom:11px}
+.upload{height:200px;border:1.5px dashed #65548b;border-radius:17px;background:#211b30;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;text-align:center}
+.upload img{width:100%;height:100%;object-fit:cover;display:none}.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.hint{color:#c9bddf;line-height:2}.hint strong{display:block;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#282238;color:#e6ddf7;border:1px solid #45395f;padding:9px 12px;border-radius:22px;font-size:12px;cursor:pointer;font-family:inherit}.chip.active{background:#49346b;border-color:#b69aff}
+textarea{width:100%;min-height:80px;background:#100e19;border:1px solid #393149;border-radius:14px;color:#fff;padding:13px;font:14px Tahoma;resize:vertical;outline:none}
+.action{width:100%;border:0;border-radius:16px;padding:15px;margin-top:6px;background:linear-gradient(100deg,#8b5cf6,#d16be8);color:#fff;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}.action:disabled{opacity:.45}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:8px}
+.quota{display:flex;justify-content:space-between;align-items:center}.quota b{font-size:20px;color:#d9c5ff}
+.upload img#dprev{display:none}.stage{position:relative;aspect-ratio:1;border-radius:17px;overflow:hidden;background:#000}.stage img{width:100%;height:100%;object-fit:cover}
+.bar{height:6px;background:#2a2340;border-radius:6px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#f0abfc)}
+.row{display:flex;gap:10px}.row button{flex:1}.ghost{background:#282238;border:1px solid #45395f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tpl{border:1px solid var(--line);border-radius:16px;padding:14px;background:#1d192b;text-align:center;cursor:pointer;font-size:13px;line-height:1.9;color:#fff;font-family:inherit}.tpl em{display:block;font-size:30px;font-style:normal}
+.work{background:#1d192b;border:1px solid var(--line);border-radius:16px;overflow:hidden}.work .stage{border-radius:0}.work div.m{padding:10px;font-size:12px;color:var(--muted)}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#14111d;border-top:1px solid #302a3d;padding:10px 4px calc(10px + env(safe-area-inset-bottom,0))}
+.nav button{background:none;border:0;color:#bcb4ca;font:12px Tahoma;cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:center}.nav button.on{color:#d4baff}.nav b{font-size:18px}
+.view{display:none}.view.on{display:block}.toast{display:none;background:#302443;border:1px solid #71599b;padding:12px;border-radius:12px;margin-top:12px;font-size:13px;line-height:1.7}
+@keyframes cine{from{transform:scale(1)}to{transform:scale(1.25) translate(-3%,-2%)}}
+@keyframes smile{0%,100%{transform:scale(1.03) rotate(0)}50%{transform:scale(1.1) rotate(1.2deg)}}
+@keyframes breeze{0%,100%{transform:scale(1.08) translateX(-2%) skewX(0)}50%{transform:scale(1.08) translateX(2%) skewX(1.5deg)}}
+@keyframes d3{0%,100%{transform:perspective(600px) rotateY(-9deg) scale(1.1)}50%{transform:perspective(600px) rotateY(9deg) scale(1.1)}}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.5)}}
+.a-cine{animation:cine 4s ease-in-out infinite alternate}.a-smile{animation:smile 3s ease-in-out infinite}.a-breeze{animation:breeze 3.5s ease-in-out infinite}.a-d3{animation:d3 4s ease-in-out infinite}.a-zoom{animation:zoom 4s ease-in infinite alternate}
+.wm{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:bold;color:#fff;opacity:.75;text-shadow:0 1px 4px #000;z-index:2}
+.gem{color:#7dd3fc}.btn2{width:100%;border:1px solid #45395f;background:#282238;color:#fff;border-radius:14px;padding:12px;margin-top:8px;font:14px Tahoma;cursor:pointer}
+.pack{display:flex;justify-content:space-between;align-items:center;background:#211b30;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;font-size:14px}.pack s{font-size:12px;color:var(--muted)}
+.code{background:#100e19;border:1px dashed #65548b;border-radius:12px;padding:10px;text-align:center;letter-spacing:2px;font-weight:bold;direction:ltr}
+@keyframes dance{0%,100%{transform:scale(1.1) rotate(-3deg) translateY(0)}25%{transform:scale(1.1) rotate(3deg) translateY(-3%)}50%{transform:scale(1.1) rotate(-3deg) translateY(0)}75%{transform:scale(1.1) rotate(3deg) translateY(-3%)}}
+@keyframes hug{0%,100%{transform:scale(1)}50%{transform:scale(1.18) translateY(2%)}}
+@keyframes c360{0%{transform:perspective(500px) rotateY(-25deg) scale(1.2)}100%{transform:perspective(500px) rotateY(25deg) scale(1.2)}}
+.a-dance{animation:dance 1.6s ease-in-out infinite}.a-hug{animation:hug 3s ease-in-out infinite}.a-cam360{animation:c360 4s ease-in-out infinite alternate}
+</style></head><body><main>
+<div class="top"><div class="brand">loody <span>AI</span></div><div class="pill" id="qpill">💎</div></div>
+
+<section class="view on" id="v-home">
+<h1>حوّل صورك إلى لحظات متحركة ✨</h1><p class="sub">اختر صورة، حدّد الحركة، وشاهد النتيجة.</p>
+<div class="card"><div class="label">1. أضف صورتك</div><label class="upload"><div class="hint" id="hint">＋<strong>اضغط لاختيار صورة</strong>JPG أو PNG</div><img id="preview" alt=""><input id="file" type="file" accept="image/*"></label></div>
+<div class="card"><div class="label">2. نمط الحركة</div><div class="chips" id="styles"></div></div>
+<div class="card"><div class="label">3. مدة الفيديو</div><div class="chips" id="durs"></div><div class="note" id="costnote"></div></div>
+<div class="card"><div class="label">4. صف الحركة</div><textarea id="prompt" placeholder="مثال: اجعل الشخص يبتسم ويلتفت نحو الكاميرا..."></textarea></div>
+<button class="action" id="gen" disabled>✨ إنشاء فيديو</button>
+<div class="card" id="progress" style="display:none"><div class="label" id="ptxt">جارٍ التحضير…</div><div class="bar"><i id="pbar"></i></div></div>
+<div class="card" id="result" style="display:none"><div class="label">النتيجة 🎬</div><div class="stage"><span class="wm" id="wm">Loody AI</span><img id="rimg" alt=""></div>
+<div class="row" style="margin-top:12px"><button class="action ghost" id="save">💾 حفظ في أعمالي</button><button class="action ghost" id="again">🔁 من جديد</button></div></div>
+<div class="toast" id="toast"></div>
+<p class="note">النتائج حاليًا معاينة حركية على جهازك. الفيديو الحقيقي يتطلب ربط خدمة توليد عبر خادم.</p>
+</section>
+
+<section class="view" id="v-tpl"><h1>القوالب</h1><p class="sub">اضغط قالبًا لتطبيقه على صورتك.</p><div class="grid" id="tplgrid"></div></section>
+<section class="view" id="v-works"><h1>أعمالي</h1><div class="grid" id="works"></div><p class="note" id="empty">لا توجد أعمال محفوظة بعد.</p></section>
+<section class="view" id="v-studio"><h1>الاستوديو</h1>
+<div class="card"><div class="label">🖼️ مولّد الصور</div><textarea id="ip" placeholder="مثال: فتاة أنمي عند الغروب..."></textarea>
+<div class="chips" id="istyles" style="margin-top:10px"></div><button class="action" id="igen">إنشاء صورة</button><canvas id="cv" width="512" height="512" style="width:100%;border-radius:16px;margin-top:12px;display:none"></canvas></div>
+<div class="card"><div class="label">👗 تبديل الملابس والزاوية</div><label class="upload" style="height:150px"><div class="hint" id="dhint">＋<strong>صورتك</strong></div><img id="dprev" alt=""><input id="dfile" type="file" accept="image/*"></label>
+<div class="chips" id="outfits" style="margin-top:10px"></div><div class="chips" id="angles" style="margin-top:8px"></div>
+<button class="action" id="dgen" disabled>تطبيق</button><div class="stage" id="dres" style="display:none;margin-top:12px"><img id="dimg" alt=""></div></div>
+<p class="note">معاينة تجريبية محلية. التوليد الحقيقي يتطلب خادمًا.</p></section>
+<section class="view" id="v-me"><h1>حسابي</h1>
+<div class="card"><div class="label">التطبيق مجاني بالكامل ✨</div><div class="note">بدون حدود يومية، بدون رصيد، وبدون علامة مائية. كل المدد والقوالب متاحة لك.</div></div></section>
+
+<nav class="nav" id="nav"><button data-v="home" class="on"><b>⌂</b>الرئيسية</button><button data-v="tpl"><b>▦</b>القوالب</button><button data-v="studio"><b>✦</b>الاستوديو</button><button data-v="works"><b>▣</b>أعمالي</button><button data-v="me"><b>◉</b>حسابي</button></nav>
+</main>
+<script>
+const S=[["cine","سينمائية","🎬"],["dance","رقص","💃"],["hug","عناق","🤗"],["cam360","كاميرا 360°","🎥"],["smile","ابتسامة","😊"],["breeze","نسيم","🍃"],["zoom","تقريب","🔍"]];
+const COST={5:0,10:0,15:0};const $=i=>document.getElementById(i);
+let st={day:"",free:3,gem:30,bonus:""},style="cine",dur=5,src=null,last=null,works=[];
+try{Object.assign(st,JSON.parse(localStorage.getItem("loody2")||"{}"))}catch(e){}
+const today=new Date().toDateString();if(st.day!==today){st.day=today;st.free=3}
+function persist(){try{localStorage.setItem("loody2",JSON.stringify(st))}catch(e){}}
+function isFree(){return false}
+function renderQ(){$("qpill").textContent="مجاني بالكامل ✨";$("costnote").textContent="كل المدد مجانية وبدون علامة مائية.";
+ $("durs").innerHTML=[5,10,15].map(d=>`<button class="chip ${d==dur?"active":""}" data-d="${d}">${d} ثانية</button>`).join("")}
+$("durs").onclick=e=>{const b=e.target.closest(".chip");if(b){dur=+b.dataset.d;renderQ()}};
+function renderStyles(){$("styles").innerHTML=S.map(s=>`<button class="chip ${s[0]==style?"active":""}" data-s="${s[0]}">${s[2]} ${s[1]}</button>`).join("")}
+$("styles").onclick=e=>{const b=e.target.closest(".chip");if(b){style=b.dataset.s;renderStyles()}};
+$("tplgrid").innerHTML=S.map(s=>`<button class="tpl" data-s="${s[0]}"><em>${s[2]}</em>${s[1]}</button>`).join("");
+$("tplgrid").onclick=e=>{const b=e.target.closest(".tpl");if(b){style=b.dataset.s;renderStyles();go("home");toast("تم اختيار القالب، أضف صورتك.")}};
+$("file").onchange=()=>{const f=$("file").files[0];if(!f)return;src=URL.createObjectURL(f);$("preview").src=src;$("preview").style.display="block";$("hint").style.display="none";$("gen").disabled=false;$("result").style.display="none"};
+function toast(t){const x=$("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",3500)}
+$("gen").onclick=()=>{const free=isFree();
+ 
+ $("gen").disabled=true;$("result").style.display="none";$("progress").style.display="block";let p=0;
+ const msgs=["تحليل الصورة…","رسم الحركة…","تركيب الإطارات…","اللمسات الأخيرة…"];
+ const t=setInterval(()=>{p+=3+Math.random()*5;$("pbar").style.width=Math.min(p,100)+"%";$("ptxt").textContent=msgs[Math.min(3,Math.floor(p/26))];
+  if(p>=100){clearInterval(t);$("progress").style.display="none";
+   last={src,style,wm:free};$("rimg").src=src;$("rimg").className="a-"+style;$("wm").style.display=free?"block":"none";$("result").style.display="block";$("gen").disabled=false;$("result").scrollIntoView({behavior:"smooth"})}},250)};
+$("again").onclick=()=>{$("result").style.display="none";window.scrollTo({top:0,behavior:"smooth"})};
+$("save").onclick=()=>{if(last){works.unshift(last);renderWorks();toast("تم الحفظ في أعمالي ✅")}};
+function renderWorks(){$("empty").style.display=works.length?"none":"block";
+ $("works").innerHTML=works.map(w=>`<div class="work"><div class="stage">${w.wm?'<span class="wm">Loody AI</span>':''}<img class="a-${w.style}" src="${w.src}" alt=""></div><div class="m">${S.find(s=>s[0]==w.style)[1]}</div></div>`).join("")}
+function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id=="v-"+v));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));window.scrollTo(0,0)}
+$("nav").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
+renderStyles();renderQ();renderWorks();
+
+const IS=[["🌅","غروب","#ff9a62,#7b3fe4"],["🌸","أنمي","#ffb3d9,#6a5cff"],["🌌","فضاء","#0b1026,#6d28d9"],["🌊","محيط","#38bdf8,#1e3a8a"]];
+let is=0,of=0,an=0,dsrc=null;
+const OF=[["👔","رسمي","hue-rotate(0deg) saturate(1.2)"],["🧥","شتوي","hue-rotate(200deg)"],["👘","تقليدي","hue-rotate(40deg) saturate(1.5)"],["🏖️","صيفي","hue-rotate(320deg) brightness(1.1)"]];
+const AN=[["⬅️","جانبية","perspective(500px) rotateY(18deg)"],["⬆️","علوية","perspective(500px) rotateX(14deg)"],["➡️","جانبية يمين","perspective(500px) rotateY(-18deg)"]];
+function chipsOf(id,arr,cur){$(id).innerHTML=arr.map((a,i)=>`<button class="chip ${i==cur?"active":""}" data-i="${i}">${a[0]} ${a[1]}</button>`).join("")}
+function rs(){chipsOf("istyles",IS,is);chipsOf("outfits",OF,of);chipsOf("angles",AN,an)}
+$("istyles").onclick=e=>{const b=e.target.closest(".chip");if(b){is=+b.dataset.i;rs()}};
+$("outfits").onclick=e=>{const b=e.target.closest(".chip");if(b){of=+b.dataset.i;rs()}};
+$("angles").onclick=e=>{const b=e.target.closest(".chip");if(b){an=+b.dataset.i;rs()}};
+function pay(n){return true}
+$("igen").onclick=()=>{if(!pay(5))return;const c=$("cv"),x=c.getContext("2d"),cs=IS[is][2].split(",");const g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,cs[0]);g.addColorStop(1,cs[1]);x.fillStyle=g;x.fillRect(0,0,512,512);
+ for(let i=0;i<40;i++){x.fillStyle="rgba(255,255,255,"+Math.random()*.25+")";x.beginPath();x.arc(Math.random()*512,Math.random()*512,Math.random()*40,0,7);x.fill()}
+ x.font="120px serif";x.textAlign="center";x.fillText(IS[is][0],256,290);x.font="bold 16px Tahoma";x.fillStyle="#fff";x.fillText("Loody AI",460,500);c.style.display="block"};
+$("dfile").onchange=()=>{const f=$("dfile").files[0];if(!f)return;dsrc=URL.createObjectURL(f);$("dprev").src=dsrc;$("dprev").style.display="block";$("dhint").style.display="none";$("dgen").disabled=false};
+$("dgen").onclick=()=>{if(!pay(10))return;$("dimg").src=dsrc;$("dimg").style.filter=OF[of][2];$("dimg").style.transform=AN[an][2];$("dres").style.display="block"};
+rs();
+</script></body></html>
