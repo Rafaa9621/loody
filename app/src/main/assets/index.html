@@ -1,1 +1,112 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Loody AI عربي</title><style> :root{--bg:#0d0b16;--panel:#191626;--line:#342d48;--purple:#a78bfa;--muted:#aaa4bb;--white:#faf8ff} *{box-sizing:border-box}html,body{height:100%}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#38265c,transparent 42%),var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;padding-top:env(safe-area-inset-top,0)} main{max-width:520px;margin:auto;padding:18px 17px 96px} .top{display:flex;justify-content:space-between;align-items:center;margin:6px 0 18px}.brand{font-size:23px;font-weight:800}.brand span{color:var(--purple)} .pill{border:1px solid #51456d;background:#241d35;color:#e8ddff;border-radius:30px;padding:8px 12px;font-size:12px} h1{font-size:25px;line-height:1.5;margin:6px 0}.sub{color:var(--muted);font-size:14px;line-height:1.8;margin:0 0 16px} .card{background:linear-gradient(145deg,#1d192b,#171421);border:1px solid var(--line);border-radius:22px;padding:16px;margin:12px 0} .label{font-size:15px;font-weight:bold;margin-bottom:11px} .upload{height:200px;border:1.5px dashed #65548b;border-radius:17px;background:#211b30;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;text-align:center} .upload img{width:100%;height:100%;object-fit:cover;display:none}.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.hint{color:#c9bddf;line-height:2}.hint strong{display:block;color:#fff} .chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#282238;color:#e6ddf7;border:1px solid #45395f;padding:9px 12px;border-radius:22px;font-size:12px;cursor:pointer;font-family:inherit}.
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101126">
+<title>Ai Rafaa</title>
+<style>
+:root{--bg:#101126;--panel:#1b1d3b;--panel2:#24264a;--purple:#8065ff;--cyan:#4de0e5;--muted:#b9bad0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#30235f 0,transparent 34%),var(--bg);color:var(--white);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+header{padding:22px 18px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#101126eF;backdrop-filter:blur(12px);z-index:5}
+.brand{font-size:25px;font-weight:900;letter-spacing:.2px}.brand span{color:var(--cyan)}.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.balance{background:linear-gradient(135deg,#332b67,#1d4760);border:1px solid #ffffff20;border-radius:16px;padding:10px 13px;font-weight:800;color:#fff}
+main{padding:4px 16px 100px;max-width:720px;margin:auto}.hero{padding:22px;border-radius:24px;background:linear-gradient(130deg,#684be8,#167c91);box-shadow:0 16px 35px #0004;margin:10px 0 22px}
+.hero h1{font-size:25px;margin:0 0 8px}.hero p{margin:0;color:#f0f3ff;line-height:1.7;font-size:14px}
+.section-title{font-size:18px;font-weight:800;margin:20px 2px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile,.card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid #ffffff12;border-radius:19px;padding:16px}
+.tile{min-height:128px;text-align:right;color:white;cursor:pointer}.tile .ico{font-size:26px;display:block;margin-bottom:12px}.tile b{display:block;font-size:15px}.tile small{color:var(--muted);display:block;margin-top:5px;line-height:1.5}
+.card{margin-top:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted);font-size:13px;line-height:1.7}
+button,.btn{border:0;border-radius:13px;background:linear-gradient(110deg,var(--purple),#5a7dff);color:white;padding:12px 16px;font-weight:800;font-size:14px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#34365c;border:1px solid #ffffff20}.full{width:100%;margin-top:12px}
+input,textarea,select{width:100%;background:#11132b;border:1px solid #45476b;border-radius:13px;color:white;padding:13px;font:inherit;outline:none;margin-top:8px}
+textarea{min-height:110px;resize:vertical}.upload{display:block;border:1px dashed #7770bd;border-radius:15px;padding:20px;text-align:center;margin-top:10px;color:var(--muted);cursor:pointer}
+.preview{max-width:100%;max-height:230px;border-radius:14px;margin-top:12px;display:none}
+.page{display:none}.page.active{display:block}.notice{font-size:12px;color:#c8c8dc;background:#ffffff0b;padding:12px;border-radius:12px;line-height:1.7;margin-top:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#171832f2;backdrop-filter:blur(15px);border-top:1px solid #ffffff18;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:transparent;color:#bcbdd3;padding:7px 5px;font-size:11px;min-width:18%;border-radius:10px}nav button.active{color:var(--cyan);background:#4de0e515}
+nav span{display:block;font-size:19px;margin-bottom:3px}
+.pill{display:inline-block;background:#4de0e51c;color:var(--cyan);padding:5px 9px;border-radius:30px;font-size:11px}
+h2{font-size:21px;margin:12px 0}.field-label{display:block;margin-top:14px;font-size:13px;color:#dedff0}
+@media(min-width:600px){main{padding-top:18px}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">Ai <span>Rafaa</span></div><div class="sub">اصنع أفكارك بالذكاء الاصطناعي</div></div>
+ <div class="balance">💎 <b id="balance">0</b></div>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><span class="pill">مرحباً بك في عالم الإبداع</span><h1>خيالك يبدأ من هنا ✨</h1><p>أنشئ الصور والفيديوهات، وحوّل صورك إلى لحظات متحركة.</p></div>
+ <div class="section-title">ماذا تريد أن تصنع؟</div>
+ <div class="grid">
+  <button class="tile" onclick="showPage('image')"><span class="ico">🎨</span><b>إنشاء صورة</b><small>صورة من وصفك النصي</small></button>
+  <button class="tile" onclick="showPage('video')"><span class="ico">🎬</span><b>إنشاء فيديو</b><small>فيديو من وصف نصي</small></button>
+  <button class="tile" onclick="showPage('animate')"><span class="ico">🪄</span><b>تحريك صورة</b><small>حوّل صورتك إلى فيديو</small></button>
+  <button class="tile" onclick="showPage('wallet')"><span class="ico">💎</span><b>رصيدي</b><small>المكافآت وسجل الرصيد</small></button>
+ </div>
+ <div class="section-title">مكافأتك اليومية</div>
+ <div class="card"><div class="row"><div><b>🎁 400 ماسة يومياً</b><div class="muted" id="dailyText">استلم مكافأتك اليومية</div></div><button id="claimBtn" onclick="claimDaily()">استلام</button></div></div>
+</section>
+
+<section id="image" class="page">
+ <span class="pill">استوديو الصور</span><h2>🎨 إنشاء صورة</h2>
+ <div class="muted">اكتب وصفاً واضحاً للصورة التي تتخيلها.</div>
+ <label class="field-label" for="imagePrompt">وصف الصورة</label><textarea id="imagePrompt" placeholder="مثال: منظر طبيعي خيالي عند الغروب، إضاءة سينمائية وتفاصيل واقعية..."></textarea>
+ <button class="full" onclick="demoGenerate('image')">إنشاء الصورة</button>
+ <div class="notice">واجهة جاهزة للتوصيل. يلزم إعداد خادم وربط Kling API أو مزود صور آخر حتى يتم إنشاء صورة فعلية.</div>
+</section>
+
+<section id="video" class="page">
+ <span class="pill">استوديو الفيديو</span><h2>🎬 إنشاء فيديو</h2>
+ <div class="muted">صف المشهد والحركة المطلوبة.</div>
+ <label class="field-label" for="videoPrompt">وصف الفيديو</label><textarea id="videoPrompt" placeholder="مثال: طائرة تحلق فوق الجبال وقت الشروق، حركة كاميرا سينمائية..."></textarea>
+ <button class="full" onclick="demoGenerate('video')">إنشاء الفيديو</button>
+ <div class="notice">إنشاء الفيديو يحتاج إلى ربط API وخادم لمعالجة الطلبات واستلام النتيجة.</div>
+</section>
+
+<section id="animate" class="page">
+ <span class="pill">تحريك الصور</span><h2>🪄 تحويل صورة إلى فيديو</h2>
+ <div class="muted">اختر صورة من هاتفك، ثم اكتب وصف الحركة.</div>
+ <label class="upload">📷 اضغط لاختيار صورة<input id="photoFile" type="file" accept="image/*" hidden onchange="previewPhoto(event)"></label>
+ <img id="photoPreview" class="preview" alt="معاينة الصورة">
+ <label class="field-label" for="motionPrompt">وصف الحركة</label><textarea id="motionPrompt" placeholder="مثال: ابتسامة خفيفة، حركة شعر مع الهواء، تقريب كاميرا بطيء..."></textarea>
+ <button class="full" onclick="demoGenerate('animate')">تحويل إلى فيديو</button>
+ <div class="notice">اختيار الصورة يعمل محلياً للمعاينة. يلزم ربط خدمة image-to-video عبر الخادم لإنتاج الفيديو.</div>
+</section>
+
+<section id="wallet" class="page">
+ <span class="pill">محفظتك</span><h2>💎 رصيد الماسات</h2>
+ <div class="hero"><div class="muted">رصيدك التجريبي</div><h1>💎 <span id="walletBalance">0</span></h1><p>المكافأة اليومية المعتمدة: 400 ماسة.</p></div>
+ <div class="card"><b>المكافآت</b><p class="muted">400 ماسة يومياً لكل حساب مؤهل.</p><p class="muted">300 ماسة عن كل دعوة مؤهلة بعد التحقق منها.</p></div>
+ <div class="notice">تنبيه: هذا الرصيد في هذه الواجهة تجريبي ومحفوظ على الجهاز فقط. قبل الإطلاق يجب نقل إدارة الرصيد إلى خادم آمن.</div>
+</section>
+
+<section id="invite" class="page">
+ <span class="pill">شارك الإبداع</span><h2>👥 دعوة الأصدقاء</h2>
+ <div class="card"><b>مكافأة الدعوة: 300 ماسة</b><p class="muted">تُمنح المكافأة بعد تسجيل صديق جديد والتحقق من أهلية الدعوة على الخادم.</p><label class="field-label">رمز الدعوة التجريبي</label><input id="inviteCode" value="RAFAA-FRIEND" readonly><button class="full" onclick="shareInvite()">مشاركة الدعوة</button></div>
+ <div class="notice">قبل تفعيل المكافآت الفعلية يجب إنشاء حسابات مستخدمين ونظام تحقق من الدعوات لمنع إساءة الاستخدام.</div>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>الرئيسية</button>
+ <button data-page="image" onclick="showPage('image')"><span>🎨</span>الصور</button>
+ <button data-page="video" onclick="showPage('video')"><span>🎬</span>الفيديو</button>
+ <button data-page="wallet" onclick="showPage('wallet')"><span>💎</span>الرصيد</button>
+ <button data-page="invite" onclick="showPage('invite')"><span>👥</span>الدعوة</button>
+</nav>
+<script>
+const KEY='airafaa_demo_credits', DAY='airafaa_demo_claim_day';
+let credits=Number(localStorage.getItem(KEY)||0);
+const today=new Date().toLocaleDateString('en-CA');
+function updateBalance(){document.getElementById('balance').textContent=credits;document.getElementById('walletBalance').textContent=credits;const claimed=localStorage.getItem(DAY)===today;document.getElementById('claimBtn').disabled=claimed;document.getElementById('claimBtn').textContent=claimed?'تم الاستلام':'استلام';document.getElementById('dailyText').textContent=claimed?'استلمت مكافأة اليوم':'استلم 400 ماسة اليوم';}
+function claimDaily(){if(localStorage.getItem(DAY)===today)return;credits+=400;localStorage.setItem(KEY,String(credits));localStorage.setItem(DAY,today);updateBalance();}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0);}
+function previewPhoto(e){const f=e.target.files&&e.target.files[0];if(!f)return;const img=document.getElementById('photoPreview');img.src=URL.createObjectURL(f);img.style.display='block';}
+function demoGenerate(type){const prompt=type==='image'?document.getElementById('imagePrompt').value:type==='video'?document.getElementById('videoPrompt').value:document.getElementById('motionPrompt').value;if(!prompt.trim()){alert('اكتب وصفاً أولاً');return;}alert('الواجهة جاهزة، لكن محرك التوليد لم يُربط بعد. نحتاج إعداد خادم API قبل إنشاء المحتوى فعلياً.');}
+function shareInvite(){const text='جرّب تطبيق Ai Rafaa! رمز الدعوة: RAFAA-FRIEND — مكافأة 300 ماسة بعد التحقق من الدعوة.';if(navigator.share){navigator.share({title:'Ai Rafaa',text}).catch(()=>{});}else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>alert('تم نسخ نص الدعوة'));}else{alert(text);}}
+updateBalance();
+</script>
+</body>
+</html>
